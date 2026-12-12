@@ -106,3 +106,24 @@ class TestSingleton:
         instance = get_backend()
         assert instance.credi_dir == "/srv/credi"
         await close_backend()
+
+
+# ---------- URL 模式（容器部署：me-life 经 HTTP 连 src-bills MCP 容器） ----------
+
+
+class TestUrlMode:
+    async def test_env_url_builds_http_transport(self, monkeypatch):
+        monkeypatch.setenv("STEWARD_CREDI_URL", "http://127.0.0.1:9005/mcp")
+        backend = FinanceBackend()
+        assert backend.url == "http://127.0.0.1:9005/mcp"
+        from fastmcp.client.transports import StreamableHttpTransport
+
+        assert isinstance(backend._build_client().transport, StreamableHttpTransport)
+
+    async def test_no_url_keeps_stdio(self, monkeypatch):
+        monkeypatch.delenv("STEWARD_CREDI_URL", raising=False)
+        backend = FinanceBackend()
+        assert backend.url is None
+        from fastmcp.client.transports import StdioTransport
+
+        assert isinstance(backend._build_client().transport, StdioTransport)
