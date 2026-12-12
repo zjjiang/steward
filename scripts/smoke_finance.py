@@ -1,6 +1,6 @@
 """finance 真实链路冒烟：经 stdio 连 credi-insights（需其 node_modules 与 .env 就绪）。
 
-前置：~/Projects/credi-insights 已 uv… 即 npm install && prisma generate，.env 含 DATABASE_URL。
+前置：~/Projects/jzj-os/src-bills 已 uv… 即 npm install && prisma generate，.env 含 DATABASE_URL。
 用法：uv run python scripts/smoke_finance.py
 （只读操作：不触发 sync_card，不改任何数据。）
 """

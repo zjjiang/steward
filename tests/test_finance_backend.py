@@ -23,7 +23,7 @@ def anyio_backend():
 class TestResolveConfig:
     def test_defaults(self):
         credi_dir, cmd = resolve_config({})
-        assert credi_dir == os.path.expanduser("~/Projects/credi-insights")
+        assert credi_dir == os.path.expanduser("~/Projects/jzj-os/src-bills")
         assert cmd == ["npx", "tsx", "mcp-server.ts"]
 
     def test_env_overrides(self, monkeypatch):

@@ -2,7 +2,7 @@
 
 - 懒加载：首次 call 才启动子进程并进入会话，进程级复用
 - 错误转译：连接失败 / 上游报错统一为 ToolError("财务数据源不可用：<原因>")
-- 配置：STEWARD_CREDI_DIR（默认 ~/Projects/credi-insights）、
+- 配置：STEWARD_CREDI_DIR（默认 ~/Projects/jzj-os/src-bills）、
   STEWARD_CREDI_CMD（JSON 数组，默认 ["npx", "tsx", "mcp-server.ts"]）
 """
 
@@ -13,7 +13,7 @@ from fastmcp import Client
 from fastmcp.client.transports import StdioTransport
 from fastmcp.exceptions import ToolError
 
-DEFAULT_CREDI_DIR = "~/Projects/credi-insights"
+DEFAULT_CREDI_DIR = "~/Projects/jzj-os/src-bills"
 DEFAULT_CREDI_CMD = ["npx", "tsx", "mcp-server.ts"]
 UNAVAILABLE_PREFIX = "财务数据源不可用"
 
